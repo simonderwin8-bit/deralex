@@ -850,4 +850,30 @@ o.toBlob(b=>{ovl(b,'deralex-ia.jpg');if(ratio!='16:9')return;const box=document.
 html:not([data-m=dark]){color-scheme:only light}
 html[data-m=dark]{color-scheme:dark}
 :where(button,input,select,textarea){color:inherit}
-</style></body></html>
+</style>
+<script>
+const DERALEX_GEMINI_WORKER =
+  "https://late-boat-b3f4.deralexboutique18.workers.dev";
+
+async function testerConnexionGemini() {
+  try {
+    const response = await fetch(
+      DERALEX_GEMINI_WORKER + "/health"
+    );
+
+    if (!response.ok) {
+      throw new Error("Connexion impossible");
+    }
+
+    const data = await response.json();
+
+    if (data.status === "ready") {
+      alert("✅ Connexion Cloudflare réussie !");
+    } else {
+      alert("⚠️ Service Gemini non disponible.");
+    }
+  } catch (error) {
+    alert("❌ Erreur de connexion Cloudflare.");
+  }
+}
+</script></body></html>
