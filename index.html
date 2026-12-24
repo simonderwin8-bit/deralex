@@ -876,4 +876,21 @@ async function testerConnexionGemini() {
     alert("❌ Erreur de connexion Cloudflare.");
   }
 }
+</script>
+<script>
+window.DERALEX_GEMINI_CAMPAIGN=async function({productId,startDate,endDate,token,onStatus=()=>{}}){
+ const W="https://late-boat-b3f4.deralexboutique18.workers.dev";
+ if(!productId||!startDate||!endDate||endDate<startDate)throw Error("Produit ou dates invalides");
+ if(!token)throw Error("Connexion Firebase requise");
+ onStatus("En cours : génération Gemini...");
+ const r=await fetch(W+"/generate",{
+  method:"POST",
+  headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
+  body:JSON.stringify({type:"marketing_campaign",productId,startDate,endDate,language:"fr"})
+ });
+ const d=await r.json();
+ if(!r.ok)throw Error(d.error||"Erreur Gemini");
+ onStatus("Prêt : vérifiez avant publication.");
+ return d;
+};
 </script></body></html>
